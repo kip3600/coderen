@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coderen · Professioneel Leerpad</title>
+  <meta name="description" content="Professioneel leerpad en naslagwerk om te leren coderen, met stappen, projecten, roadmaps en best practices." />
+  <style>
+  /* === Stijl: Professionele, leesbare lay-out === */
+  :root{
+    --bg:#0f172a;          /* slate-900 */
+    --panel:#111827;       /* gray-900 */
+    --muted:#1f2937;       /* gray-800 */
+    --card:#0b1220;        /* dark card */
+    --text:#e5e7eb;        /* gray-200 */
+    --sub:#9ca3af;         /* gray-400 */
+    --brand:#22d3ee;       /* cyan-400 */
+    --brand-2:#a78bfa;     /* violet-400 */
+    --good:#22c55e;        /* green-500 */
+    --warn:#f59e0b;        /* amber-500 */
+    --bad:#ef4444;         /* red-500 */
+    --code-bg:#0a0f1d;
+    --border:#1f2937;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Noto Sans', 'Helvetica Neue', Arial;
+    background: radial-gradient(1200px 800px at 10% -10%, rgba(167,139,250,.15), transparent 50%),
+                radial-gradient(900px 600px at 120% 10%, rgba(34,211,238,.15), transparent 50%),
+                var(--bg);
+    color:var(--text);
+    scroll-behavior:smooth;
+  }
+  .container{max-width:1100px; margin:0 auto; padding:24px}
+  .header{
+    position:sticky; top:0; z-index:30; backdrop-filter: blur(8px);
+    background: linear-gradient(180deg, rgba(15,23,42,0.85), rgba(15,23,42,0.55));
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex; align-items:center; gap:16px; padding:12px 0}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+  .brand .logo{width:30px; height:30px; display:grid; place-items:center; border-radius:8px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b1220; font-weight:900}
+  .nav a{color:var(--text); text-decoration:none; padding:8px 10px; border-radius:10px}
+  .nav a:hover{background:rgba(167,139,250,0.12)}
+  .nav-right{margin-left:auto; display:flex; gap:10px}
+  .btn{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b1220; font-weight:700; padding:10px 14px; border:none; border-radius:12px; cursor:pointer}
+  .btn.secondary{background:transparent; color:var(--text); border:1px solid var(--border)}
+
+  .hero{padding:72px 0}
+  .hero .panel{background:linear-gradient(180deg, rgba(34,211,238,0.06), rgba(167,139,250,0.06)); border:1px solid var(--border); border-radius:var(--radius); padding:32px}
+  .hero h1{font-size:42px; margin:0 0 12px}
+  .hero p{color:var(--sub); font-size:18px}
+  .hero .cta{display:flex; gap:12px; margin-top:16px}
+  .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+  .badge{font-size:12px; border:1px solid var(--border); border-radius:999px; padding:6px 10px; background:rgba(17,24,39,.5)}
+
+  .grid{display:grid; gap:18px}
+  .grid.cols-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .grid.cols-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+  @media (max-width:900px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:20px}
+  .card h3{margin:0 0 8px}
+  .muted{color:var(--sub)}
+  .section{padding:26px 0}
+  .section h2{margin:0 0 10px}
+
+  footer{margin-top:40px; padding:24px 0; border-top:1px solid var(--border); color:var(--sub)}
+
+  /* Code blokken */
+  pre{background:var(--code-bg); border:1px solid var(--border); border-radius:12px; padding:14px; overflow:auto}
+  code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size:13px}
+
+  /* Checklist */
+  .checklist{display:grid; gap:10px}
+  .task{display:flex; gap:10px; align-items:center; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px}
+  .task input[type="checkbox"]{width:18px; height:18px}
+  .task small{color:var(--sub)}
+
+  /* Table */
+  .table{width:100%; border-collapse:collapse; border:1px solid var(--border)}
+  .table th,.table td{border-bottom:1px solid var(--border); padding:10px; text-align:left}
+  .table th{background:#0c1528}
+
+  .alert{border:1px solid var(--border); background:linear-gradient(180deg,rgba(39,39,42,.4),rgba(39,39,42,.2)); padding:14px; border-radius:12px}
+  .alert.good{border-color:#144b2b}
+  .alert.warn{border-color:#5b450a}
+  .alert.bad{border-color:#5b1a1a}
+
+  .kicker{letter-spacing:.15em; text-transform:uppercase; color:var(--brand); font-weight:800; font-size:12px}
+
+  /* Responsive nav */
+  .menu-toggle{display:none}
+  @media (max-width:800px){
+    .menu-toggle{display:inline-flex}
+    .nav-links{display:none}
+    .nav-links.open{display:flex; flex-wrap:wrap; gap:6px; padding-top:8px}
+  }
+
+  /* Utility */
+  .anchor-offset{scroll-margin-top:90px}
+  </style>
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="container">
+      <nav class="nav" role="navigation" aria-label="Hoofdmenu">
+        <div class="brand"><span class="logo">{}</span> <span>Coderen</span></div>
+        <button class="btn secondary menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <div class="nav-links" id="nav-links">
+          <a href="#home">Home</a>
+          <a href="#leerpad">Leerpad</a>
+          <a href="#talen">Talen</a>
+          <a href="#tools">Tools</a>
+          <a href="#projecten">Projecten</a>
+          <a href="#roadmaps">Roadmaps</a>
+          <a href="#best-practices">Best practices</a>
+          <a href="#carriere">Carrière</a>
+          <a href="#community">Community</a>
+          <a href="#woordenlijst">Woordenlijst</a>
+        </div>
+        <div class="nav-right">
+          <a class="btn secondary" href="https://developer.mozilla.org/nl/" target="_blank" rel="noopener">MDN</a>
+          <a class="btn" href="#leerpad">Start leren</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- HOME -->
+      <section id="home" class="hero anchor-offset">
+        <div class="panel">
+          <span class="kicker">Leren coderen</span>
+          <h1>Leer coderen stap‑voor‑stap — van nul tot professioneel</h1>
+          <p>Deze site geeft je een compleet leerpad, concrete projecten en best practices.
+             Alles in helder Nederlands, met checklists die je voortgang onthouden.</p>
+          <div class="badges">
+            <span class="badge">HTML • CSS • JavaScript • Python</span>
+            <span class="badge">Frontend • Backend • Data</span>
+            <span class="badge">Git • Tests • Deployment</span>
+          </div>
+          <div class="cta">
+            <a class="btn" href="#leerpad">Begin met het leerpad</a>
+            <a class="btn secondary" href="#projecten">Bouw je eerste projecten</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Wat ga je bereiken?</h2>
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Solide basis</h3>
+            <p class="muted">Begrijp hoe het web werkt, hoe je tools instelt en hoe je code schrijft en test.</p>
+          </div>
+          <div class="card">
+            <h3>Portfolio</h3>
+            <p class="muted">Je bouwt échte projecten die je kunt tonen bij stages, banen of freelancen.</p>
+          </div>
+          <div class="card">
+            <h3>Professionele gewoontes</h3>
+            <p class="muted">Versiebeheer, code reviews, documentatie, beveiliging en toegankelijkheid.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Voorproefje</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Hallo wereld (JavaScript)</h3>
+            <pre><code>// index.js
+console.log('Hallo, wereld!')</code></pre>
+          </div>
+          <div class="card">
+            <h3>Hallo wereld (Python)</h3>
+            <pre><code># app.py
+print("Hallo, wereld!")</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEERPAD -->
+      <section id="leerpad" class="section anchor-offset">
+        <h1>Leerpad — stap voor stap</h1>
+        <p class="muted">Vink af wat je gedaan hebt — je voortgang wordt lokaal opgeslagen.</p>
+
+        <h2>Stap 1 — Je omgeving klaarzetten <span class="badge" data-progress="stap1"></span></h2>
+        <div class="checklist" data-scope="stap1">
+          <label class="task"><input type="checkbox"> Installeer een editor (bijv. VS Code) <small>met NL-extensies</small></label>
+          <label class="task"><input type="checkbox"> Installeer Git en maak een GitHub‑account</label>
+          <label class="task"><input type="checkbox"> Leer terminal‑basis: mappen, bestanden, commando's</label>
+          <label class="task"><input type="checkbox"> Maak je eerste repo en commit</label>
+        </div>
+
+        <h2>Stap 2 — Web‑fundamenten <span class="badge" data-progress="stap2"></span></h2>
+        <div class="checklist" data-scope="stap2">
+          <label class="task"><input type="checkbox"> HTML: pagina‑structuur, semantiek, formulieren</label>
+          <label class="task"><input type="checkbox"> CSS: layout (Flexbox/Grid), typografie, kleuren</label>
+          <label class="task"><input type="checkbox"> JavaScript: variabelen, functies, DOM, events</label>
+        </div>
+
+        <h2>Stap 3 — Kies je eerste taal <span class="badge" data-progress="stap3"></span></h2>
+        <div class="card">
+          <p><strong>Advies:</strong> Start met <em>JavaScript</em> (web) of <em>Python</em> (algemeen, data). Beide zijn beginner‑vriendelijk en breed inzetbaar.</p>
+        </div>
+        <div class="checklist" data-scope="stap3">
+          <label class="task"><input type="checkbox"> Variabelen, types, controlestructuren</label>
+          <label class="task"><input type="checkbox"> Functies en modules</label>
+          <label class="task"><input type="checkbox"> Werken met lijsten/arrays, dicts/objects</label>
+          <label class="task"><input type="checkbox"> Fouten afhandelen (exceptions)</label>
+        </div>
+
+        <h2>Stap 4 — Bouw een klein project <span class="badge" data-progress="stap4"></span></h2>
+        <div class="checklist" data-scope="stap4">
+          <label class="task"><input type="checkbox"> Bedenk een klein idee (bijv. To‑do app of rekenmachine)</label>
+          <label class="task"><input type="checkbox"> Maak takenlijstje en plan (README)</label>
+          <label class="task"><input type="checkbox"> Bouw iteratief en commit vaak</label>
+          <label class="task"><input type="checkbox"> Schrijf korte tests voor kernlogica</label>
+        </div>
+
+        <h2>Stap 5 — Data‑structuren & algoritmen <span class="badge" data-progress="stap5"></span></h2>
+        <div class="checklist" data-scope="stap5">
+          <label class="task"><input type="checkbox"> Lijsten, stapels, wachtrijen, sets, hash‑tabellen</label>
+          <label class="task"><input type="checkbox"> Sorteren en zoeken (lineair, binair)</label>
+          <label class="task"><input type="checkbox"> Complexiteit (Big‑O) begrijpen</label>
+        </div>
+
+        <h2>Stap 6 — Kwaliteit: testen, leesbaarheid, tooling <span class="badge" data-progress="stap6"></span></h2>
+        <div class="checklist" data-scope="stap6">
+          <label class="task"><input type="checkbox"> Unit‑ en integratietests</label>
+          <label class="task"><input type="checkbox"> Linter & formatter (ESLint/Black)</label>
+          <label class="task"><input type="checkbox"> Documenteer in README en comments</label>
+        </div>
+
+        <h2>Stap 7 — Samenwerken & versiebeheer <span class="badge" data-progress="stap7"></span></h2>
+        <div class="checklist" data-scope="stap7">
+          <label class="task"><input type="checkbox"> Branch‑strategie (feature branches)</label>
+          <label class="task"><input type="checkbox"> Pull requests en code reviews</label>
+          <label class="task"><input type="checkbox"> Release tags en changelog</label>
+        </div>
+
+        <h2>Stap 8 — Portfolio & volgende stap <span class="badge" data-progress="stap8"></span></h2>
+        <div class="checklist" data-scope="stap8">
+          <label class="task"><input type="checkbox"> Publiceer 3 projecten met demo & beschrijving</label>
+          <label class="task"><input type="checkbox"> Schrijf een beknopt CV en LinkedIn</label>
+          <label class="task"><input type="checkbox"> Oefen sollicitatievragen (technisch & soft skills)</label>
+        </div>
+      </section>
+
+      <!-- TALEN -->
+      <section id="talen" class="section anchor-offset">
+        <h1>Talen — kies bewust</h1>
+        <p class="muted">Een snelle gids om populaire programmeertalen te vergelijken.</p>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>JavaScript</h3>
+            <p>De taal van het web. Met <strong>Node.js</strong> ook geschikt voor backend. Groot ecosysteem.</p>
+            <ul>
+              <li>Gebruik: Frontend, backend, scripts</li>
+              <li>Leer: DOM, async/await, modules, npm</li>
+            </ul>
+            <pre><code>// Async voorbeeld
+async function getData(){
+  const res = await fetch('/api')
+  return res.json()
+}</code></pre>
+          </div>
+          <div class="card">
+            <h3>Python</h3>
+            <p>Leesbaar en veelzijdig. Topkeuze voor automatisering, data, AI en web (Django/Flask).</p>
+            <ul>
+              <li>Gebruik: Data, scripting, web</li>
+              <li>Leer: venv, pip, unittest/pytest</li>
+            </ul>
+            <pre><code># List comprehension
+squares = [n*n for n in range(10)]</code></pre>
+          </div>
+          <div class="card">
+            <h3>Java</h3>
+            <p>Sterk getypeerd, veel gebruikt in enterprise. Groot ecosysteem (Spring).</p>
+            <ul>
+              <li>Gebruik: Backend, Android</li>
+              <li>Leer: OOP, Maven/Gradle, JUnit</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>C#</h3>
+            <p>Modern, krachtig met .NET. Goed voor backend, desktop en games (Unity).</p>
+            <ul>
+              <li>Gebruik: Backend, desktop, games</li>
+              <li>Leer: LINQ, async, xUnit</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>SQL</h3>
+            <p>Taal voor relationele databases. Onmisbaar voor dataopslag en rapportage.</p>
+            <ul>
+              <li>Gebruik: Dataopslag, analytics</li>
+              <li>Leer: SELECT, JOIN, indexen</li>
+            </ul>
+            <pre><code>SELECT name, COUNT(*) FROM orders GROUP BY name;</code></pre>
+          </div>
+          <div class="card">
+            <h3>HTML & CSS</h3>
+            <p>De bouwstenen van elke webpagina. Focus op semantiek, toegankelijkheid en layout.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOLS -->
+      <section id="tools" class="section anchor-offset">
+        <h1>Tools</h1>
+        <p class="muted">Stel je gereedschapskist samen.</p>
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Editor</h3>
+            <ul>
+              <li>VS Code of JetBrains IDE</li>
+              <li>Handige extensies: formatter, linter, Git</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Versiebeheer</h3>
+            <ul>
+              <li>Git basis: init, add, commit, branch, merge</li>
+              <li>Remote platforms: GitHub, GitLab</li>
+            </ul>
+            <pre><code># Nieuwe branch
+git checkout -b feature/zoekfunctie</code></pre>
+          </div>
+          <div class="card">
+            <h3>Pakketten & builds</h3>
+            <ul>
+              <li>JavaScript: npm/yarn/pnpm</li>
+              <li>Python: pip/venv, poetry</li>
+              <li>Containers: Docker (optioneel)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alert warn"><strong>Tip:</strong> Automatiseer formatteren en linting in pre‑commit hooks.</div>
+      </section>
+
+      <!-- PROJECTEN -->
+      <section id="projecten" class="section anchor-offset">
+        <h1>Projecten</h1>
+        <p class="muted">Kies per niveau en volg de mini‑stappen.</p>
+
+        <h2>Beginner</h2>
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>To‑do webapp</h3>
+            <ol>
+              <li>HTML‑skelet + inputveld</li>
+              <li>Items toevoegen/verwijderen</li>
+              <li>Opslaan in localStorage</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Notitie‑CLI (Python)</h3>
+            <ol>
+              <li>Bestandsopslag (JSON)</li>
+              <li>Subcommando's: add/list/remove</li>
+              <li>Unit‑tests</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Weerkaart (JS)</h3>
+            <ol>
+              <li>Fetch API data</li>
+              <li>Render kaart & markers</li>
+              <li>Zoeken & filters</li>
+            </ol>
+          </div>
+        </div>
+
+        <h2>Gevorderd</h2>
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Blog met CMS</h3>
+            <p>Gebruik een framework (Next.js/Django) en implementeer auth, rollen en rich text.</p>
+          </div>
+          <div class="card">
+            <h3>API + Frontend</h3>
+            <p>Bouw een REST/GraphQL API met tests, documentatie (OpenAPI) en een UI‑client.</p>
+          </div>
+          <div class="card">
+            <h3>Data‑pipeline</h3>
+            <p>Inname → opschoning → analyse → dashboard. Automatiseer met takenplanner.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROADMAPS -->
+      <section id="roadmaps" class="section anchor-offset">
+        <h1>Roadmaps</h1>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Frontend</h3>
+            <ol>
+              <li>HTML/CSS semantiek, responsief ontwerp</li>
+              <li>JavaScript fundamenten, DOM, fetch</li>
+              <li>Een framework (React/Vue/Svelte) kiezen</li>
+              <li>State management, routing</li>
+              <li>Testing (Jest/Vitest), accessibility (WCAG)</li>
+              <li>Build & deploy (Vite, bundlers, CI/CD)</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Backend</h3>
+            <ol>
+              <li>HTTP, REST, JSON, statuscodes</li>
+              <li>Framework (Express/Django/Spring)</li>
+              <li>Databases (SQL/NoSQL), ORMs</li>
+              <li>Authenticatie & autorisatie (JWT/OAuth)</li>
+              <li>Tests (unit/integratie), logging, monitoring</li>
+              <li>Deployment (containers, cloud, CI/CD)</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Data & AI</h3>
+            <ol>
+              <li>Python, NumPy/Pandas</li>
+              <li>Datavisualisatie (Matplotlib/Seaborn)</li>
+              <li>SQL en datamodellering</li>
+              <li>ML basis (scikit‑learn), evaluatiemetrics</li>
+              <li>MLOps (versiebeheer data/modellen)</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Mobile</h3>
+            <ol>
+              <li>Platform keuze (Flutter, React Native, Kotlin/Swift)</li>
+              <li>State management & navigatie</li>
+              <li>Offline opslag & sync</li>
+              <li>Testing & publicatie (App Store/Play)</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEST PRACTICES -->
+      <section id="best-practices" class="section anchor-offset">
+        <h1>Best practices</h1>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Leesbare code</h3>
+            <ul>
+              <li>Kies duidelijke namen</li>
+              <li>Kleine functies, één verantwoordelijkheid</li>
+              <li>Commentaar voor het "waarom"</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Testen</h3>
+            <ul>
+              <li>Schrijf unit‑tests voor kernlogica</li>
+              <li>Integreer tests in CI</li>
+              <li>Meet coverage pragmatisch</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Beveiliging</h3>
+            <ul>
+              <li>Valideer invoer, ontsmet output (XSS/SQLi)</li>
+              <li>Beheer secrets veilig (env vars, vault)</li>
+              <li>Principle of least privilege</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Toegankelijkheid</h3>
+            <ul>
+              <li>Semantische HTML, ARIA waar nodig</li>
+              <li>Contrast, toetsenbordtoegang</li>
+              <li>Alt‑teksten, labels</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARRIERE -->
+      <section id="carriere" class="section anchor-offset">
+        <h1>Carrière</h1>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Portfolio</h3>
+            <ul>
+              <li>3–5 projecten met live demo en code</li>
+              <li>Korte beschrijvingen met probleem → oplossing</li>
+              <li>Focus op kwaliteit boven kwantiteit</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Sollicitatie</h3>
+            <ul>
+              <li>STAR‑methode voor je voorbeelden</li>
+              <li>Oefen whiteboard / pair programming</li>
+              <li>Vraag feedback na afloop</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section id="community" class="section anchor-offset">
+        <h1>Community & open source</h1>
+        <ol>
+          <li>Vind een project dat je gebruikt of leuk vindt</li>
+          <li>Lees README en CONTRIBUTING, stel je voor</li>
+          <li>Pak een "good first issue" op</li>
+          <li>Maak een branch, commit klein en duidelijk</li>
+          <li>Dien een pull request in, reageer op review</li>
+        </ol>
+        <div class="alert"><strong>Code of Conduct:</strong> Wees vriendelijk, duidelijk en respectvol.</div>
+      </section>
+
+      <!-- WOORDENLIJST -->
+      <section id="woordenlijst" class="section anchor-offset">
+        <h1>Woordenlijst</h1>
+        <table class="table">
+          <thead><tr><th>Term</th><th>Uitleg</th></tr></thead>
+          <tbody>
+            <tr><td>API</td><td>Koppelpunt om met software te communiceren</td></tr>
+            <tr><td>Array / Lijst</td><td>Geordende verzameling elementen</td></tr>
+            <tr><td>Branch</td><td>Zijpad in versiebeheer om veilig te werken</td></tr>
+            <tr><td>Commit</td><td>Vastlegging van wijzigingen in Git</td></tr>
+            <tr><td>Framework</td><td>Bibliotheek + structuur om sneller te bouwen</td></tr>
+            <tr><td>Issue</td><td>Ticket voor taak/bug/feature</td></tr>
+            <tr><td>Pull request</td><td>Voorstel om code te mergen na review</td></tr>
+            <tr><td>Refactor</td><td>Herstructureren zonder gedrag te wijzigen</td></tr>
+            <tr><td>Unit‑test</td><td>Kleine test voor één functie/onderdeel</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Gemaakt voor leerders · © Coderen · Open lokaal in je browser of host statisch.
+    </div>
+  </footer>
+
+  <script>
+  // Checklist-progress + mobiele nav (alles inline)
+  (function(){
+    function key(id){return 'progress:' + id}
+    function save(id){
+      const items=[...document.querySelectorAll('[data-scope="'+id+'"] input[type=checkbox]')]
+      const state=items.map(i=>i.checked?1:0)
+      localStorage.setItem(key(id), JSON.stringify(state))
+      updateBadge(id)
+    }
+    function load(id){
+      const raw=localStorage.getItem(key(id)); if(!raw) return
+      try{
+        const state=JSON.parse(raw);
+        const items=[...document.querySelectorAll('[data-scope="'+id+'"] input[type=checkbox]')]
+        items.forEach((c,i)=>{c.checked = !!state[i]})
+        updateBadge(id)
+      }catch(e){}
+    }
+    function updateBadge(id){
+      const items=[...document.querySelectorAll('[data-scope="'+id+'"] input[type=checkbox]')]
+      const done=items.filter(i=>i.checked).length
+      const badge=document.querySelector('[data-progress="'+id+'"]')
+      if(badge){badge.textContent=done + '/' + items.length + ' voltooid'}
+    }
+    window.Progress={save,load};
+
+    // Koppel alle checklists aan autosave
+    function wireChecklists(){
+      document.querySelectorAll('.checklist').forEach(list=>{
+        const scope=list.getAttribute('data-scope');
+        if(!scope) return;
+        list.addEventListener('input', ()=>save(scope));
+      });
+      // Laad bekende scopes
+      ['stap1','stap2','stap3','stap4','stap5','stap6','stap7','stap8'].forEach(load);
+    }
+
+    // mobiele nav toggle
+    function wireNav(){
+      const toggle=document.querySelector('.menu-toggle');
+      const links=document.querySelector('.nav-links');
+      if(toggle && links){
+        toggle.addEventListener('click',()=>{
+          const open = links.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        // sluit menu bij klik op link (mobiel)
+        links.querySelectorAll('a').forEach(a=>{
+          a.addEventListener('click',()=>{ links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      wireChecklists();
+      wireNav();
+    });
+  })();
+  </script>
+</body>
+</html>
